@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GradientGen - CSS Gradient Generator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎨 GradientGen</h1>
+            <p>Create beautiful CSS gradients with ease</p>
+        </header>
+
+        <main class="app">
+            <!-- Gradient Preview -->
+            <div class="preview-section">
+                <div id="gradientPreview" class="gradient-preview"></div>
+                <div class="preview-actions">
+                    <button id="randomBtn" class="btn btn-secondary">
+                        🎲 Random
+                    </button>
+                    <button id="downloadBtn" class="btn btn-primary">
+                        📥 Download Image
+                    </button>
+                </div>
+            </div>
+
+            <!-- Controls -->
+            <div class="controls-section">
+                <!-- Gradient Type -->
+                <div class="control-group">
+                    <label>Gradient Type</label>
+                    <div class="type-toggle">
+                        <button class="type-btn active" data-type="linear">Linear</button>
+                        <button class="type-btn" data-type="radial">Radial</button>
+                    </div>
+                </div>
+
+                <!-- Angle Control (for linear) -->
+                <div class="control-group" id="angleControl">
+                    <label>Angle: <span id="angleValue">90</span>°</label>
+                    <input type="range" id="angleSlider" min="0" max="360" value="90">
+                    <div class="angle-wheel" id="angleWheel">
+                        <div class="angle-indicator" id="angleIndicator"></div>
+                    </div>
+                </div>
+
+                <!-- Radial Position (for radial) -->
+                <div class="control-group hidden" id="radialControl">
+                    <label>Radial Position</label>
+                    <div class="position-grid">
+                        <button class="pos-btn" data-pos="top left">↖</button>
+                        <button class="pos-btn" data-pos="top center">↑</button>
+                        <button class="pos-btn" data-pos="top right">↗</button>
+                        <button class="pos-btn" data-pos="center left">←</button>
+                        <button class="pos-btn active" data-pos="center center">●</button>
+                        <button class="pos-btn" data-pos="center right">→</button>
+                        <button class="pos-btn" data-pos="bottom left">↙</button>
+                        <button class="pos-btn" data-pos="bottom center">↓</button>
+                        <button class="pos-btn" data-pos="bottom right">↘</button>
+                    </div>
+                </div>
+
+                <!-- Color Stops -->
+                <div class="control-group">
+                    <label>Color Stops</label>
+                    <div id="colorStops" class="color-stops">
+                        <!-- Color stops will be generated here -->
+                    </div>
+                    <button id="addColorBtn" class="btn btn-small">+ Add Color</button>
+                </div>
+
+                <!-- CSS Output -->
+                <div class="control-group">
+                    <label>CSS Code</label>
+                    <div class="code-output">
+                        <code id="cssOutput"></code>
+                        <button id="copyBtn" class="btn btn-copy">📋 Copy</button>
+                    </div>
+                </div>
+
+                <!-- Presets -->
+                <div class="control-group">
+                    <label>Presets</label>
+                    <div class="presets-grid" id="presetsGrid">
+                        <!-- Presets will be generated here -->
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <p>Made with 💜 by GradientGen</p>
+        </footer>
+    </div>
+
+    <canvas id="downloadCanvas" style="display: none;"></canvas>
+    <script src="script.js"></script>
+</body>
+</html>
